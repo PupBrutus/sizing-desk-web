@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- The browser enforces this: the page may load only its own files and may not send anything anywhere. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="Body measurements in, clothing sizes and fit out. Runs entirely in your browser: nothing you enter is sent anywhere.">
+<title>Sizing Desk</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <aside id="side">
+    <h1>Sizing Desk</h1>
+    <p class="tag">Body measurements in, sizes and fit out.</p>
+    <nav id="people" aria-label="People"></nav>
+    <form id="add-person" autocomplete="off">
+      <input name="name" placeholder="Add a person…" aria-label="New person's name" required maxlength="60">
+      <button type="submit">Add</button>
+    </form>
+    <div class="side-foot">
+      <nav id="side-nav" aria-label="Sections">
+        <a href="#/guide">Measuring guide</a>
+        <a href="#/charts">Size charts</a>
+        <a href="#/data">Import / export</a>
+      </nav>
+      <p class="tag" id="backup"></p>
+      <p class="tag">Everything stays in this browser. Nothing is sent anywhere.</p>
+    </div>
+  </aside>
+  <main id="main" aria-live="polite"></main>
+</div>
+<div id="toast" role="status"></div>
+<noscript><p style="padding:20px">Sizing Desk needs JavaScript: all the sizing is worked out in your browser.</p></noscript>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
